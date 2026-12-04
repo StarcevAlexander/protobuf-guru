@@ -1,0 +1,13 @@
+[package]
+name = "protobuf-guru"
+version = "0.1.0"
+edition = "2024"
+description = "Protobuf wire format for Rust - varints, zigzag encoding, field tags, length-delimited payloads, fixed 32/64-bit fields, packed repeated varints and a dynamic Message that decodes any wire buffer by field number without a schema. Zero dependencies."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/StarcevAlexander/protobuf-guru"
+homepage = "https://github.com/StarcevAlexander/protobuf-guru"
+readme = "README.md"
+keywords = ["protobuf", "wire-format", "varint", "codec", "binary"]
+categories = ["encoding"]
+
+[dependencies]
