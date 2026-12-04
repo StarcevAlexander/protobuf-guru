@@ -93,3 +93,13 @@ fn truncated_buffers_fail_cleanly() {
     assert_eq!(field, 1);
     assert_eq!(wire_type.value(), 0);
 }
+
+#[test]
+fn zigzag_encode_helper_matches_decode() {
+    for value in [-2i64, -1, 0, 1, 2, 64, -65] {
+        let encoded = protobuf_guru::wire::zigzag_encode(value);
+        let (decoded, rest) = protobuf_guru::wire::decode::zigzag(&encoded).unwrap();
+        assert_eq!(decoded, value);
+        assert!(rest.is_empty());
+    }
+}

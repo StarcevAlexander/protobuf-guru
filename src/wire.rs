@@ -217,3 +217,11 @@ pub mod decode {
 pub fn zigzag_of(value: u64) -> i64 {
     ((value >> 1) as i64) ^ -((value & 1) as i64)
 }
+
+/// Кодирует знаковое значение в zigzag varint-байты; публичная пара к
+/// `decode::zigzag`.
+pub fn zigzag_encode(value: i64) -> Vec<u8> {
+    let mut out = Vec::new();
+    encode::zigzag(value, &mut out);
+    out
+}

@@ -170,3 +170,10 @@ impl Message {
         out
     }
 }
+
+impl Message {
+    /// Все записи полей в порядке следования.
+    pub fn fields(&self) -> &[(u32, FieldValue)] {
+        &self.fields
+    }
+}
